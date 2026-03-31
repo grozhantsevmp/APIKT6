@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fake API + WebSocket + SSE</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Демо: Fake API, Fetch, WebSocket, SSE</h1>
+
+      <section class="card">
+        <h2>1) Загрузка данных из Fake API</h2>
+        <div class="controls">
+          <label for="resourceSelect">Ресурс:</label>
+          <select id="resourceSelect">
+            <option value="users">Пользователи</option>
+            <option value="posts">Посты</option>
+            <option value="albums">Альбомы</option>
+            <option value="todos">Todos</option>
+          </select>
+          <button id="loadBtn">Загрузить</button>
+        </div>
+        <p id="apiStatus" class="status"></p>
+        <ul id="apiData" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>2) Чат через WebSocket (Socket.io)</h2>
+        <div class="controls">
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="Введите сообщение"
+            maxlength="200"
+          />
+          <button id="chatSendBtn">Отправить</button>
+        </div>
+        <p id="wsStatus" class="status"></p>
+        <ul id="chatMessages" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>3) Обновления через SSE</h2>
+        <p id="sseStatus" class="status"></p>
+        <ul id="sseUpdates" class="list"></ul>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
